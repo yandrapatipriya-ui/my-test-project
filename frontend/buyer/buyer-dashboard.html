@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Buyer Dashboard | Agri Waste Exchange</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">🌾 AgriExchange</div>
+  <div class="nav-links">
+    <a href="#">Marketplace</a>
+    <a href="#requestList">My Requests</a>
+    <button onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="dashboard-container">
+  <header>
+    <h1>Waste Marketplace</h1>
+    <p>Find and request agricultural waste for your needs.</p>
+  </header>
+
+  <div class="filter-box" style="background:white; padding:1.5rem; border-radius:var(--border-radius); box-shadow:var(--shadow); margin-bottom:2rem; display:flex; gap:1rem; align-items:center;">
+    <div style="flex:1;">
+      <label>Filter by Waste Type</label>
+      <select id="wasteType" onchange="showWastes()" style="margin:0;">
+        <option value="">All Waste Types</option>
+        <option value="leaf">Leaf Waste</option>
+        <option value="paddy">Paddy Straw</option>
+        <option value="stem">Stem Waste</option>
+        <option value="husk">Rice Husk</option>
+        <option value="sugarcane">Sugarcane Bagasse</option>
+      </select>
+    </div>
+    <div style="flex:1;">
+      <label>Search Location</label>
+      <input type="text" id="searchLocation" placeholder="Enter city or area..." onkeyup="showWastes()" style="margin:0;">
+    </div>
+  </div>
+
+  <section>
+    <h2>Available Listings</h2>
+    <div id="cards" class="grid-listings">
+      <!-- Dynamic Content -->
+    </div>
+  </section>
+
+  <section id="requestListSection" style="margin-top: 4rem;">
+    <h2>Your Sent Requests</h2>
+    <div id="requestList" class="grid-listings">
+      <!-- Dynamic Content -->
+    </div>
+  </section>
+</div>
+
+<!-- MODALS -->
+<!-- Contact Modal -->
+<div id="contactModal" class="modal" style="display:none; position:fixed; z-index:2000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+  <div class="glass-panel" style="max-width:400px; text-align:center;">
+    <h2 style="color:var(--primary-color);">Contact Farmer</h2>
+    <p style="margin:1rem 0;">You can reach the farmer at:</p>
+    <h3 id="farmerPhone" style="letter-spacing:1px; margin-bottom:1.5rem;">+91 98765 43210</h3>
+    <button class="btn-primary" onclick="window.location.href='tel:+919876543210'">📞 Call Farmer</button>
+    <button class="btn-primary" style="background:#7f8c8d; margin-top:10px;" onclick="closeModal('contactModal')">Close</button>
+  </div>
+</div>
+
+<!-- Request Modal -->
+<div id="requestModal" class="modal" style="display:none; position:fixed; z-index:2000; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+  <div class="glass-panel" style="max-width:400px;">
+    <h2 style="color:var(--primary-color); text-align:center;">Send Request</h2>
+    <p style="text-align:center; margin-bottom:1.5rem;">Enter your price offer for <span id="reqWasteType" style="font-weight:bold;"></span></p>
+    
+    <div class="form-group">
+      <label>Your Price Offer (₹)</label>
+      <input type="number" id="offeredPrice" placeholder="Enter amount">
+    </div>
+    
+    <input type="hidden" id="reqWasteId">
+    
+    <button class="btn-primary" onclick="submitRequest()">Submit Offer</button>
+    <button class="btn-primary" style="background:#7f8c8d; margin-top:10px;" onclick="closeModal('requestModal')">Cancel</button>
+  </div>
+</div>
+
+<script>
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+</script>
+
+<script src="../js/logout.js"></script>
+<script src="../js/buyer.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agri Waste Exchange | Sustainable Agriculture Platform</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER / NAVBAR -->
+  <nav class="home-nav">
+    <div class="logo">
+      <i class="fas fa-seedling"></i> AgriExchange
+    </div>
+    <div class="nav-links">
+      <a href="#about">About Us</a>
+      <a href="#about">About Farmer</a>
+      <a href="#about">About Buyer</a>
+      <a href="#gallery">Exchanges</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="login-btns">
+      <a href="admin-login.html" class="btn-login btn-admin"><i class="fas fa-user-shield"></i> Admin Login</a>
+      <a href="login.html?role=Farmer" class="btn-login btn-farmer"><i class="fas fa-tractor"></i> Farmer Login</a>
+      <a href="login.html?role=Buyer" class="btn-login btn-buyer"><i class="fas fa-shopping-basket"></i> Buyer Login</a>
+    </div>
+  </nav>
+
+  <!-- NOTIFICATION SCROLL BAR -->
+  <div class="notification-bar">
+    <div class="marquee-content">
+      Paddy waste exchange is now active. Farmers can upload waste. Buyers can request materials. Admin verifies all transactions. &nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp; 
+      New harvest season offers are now available! Join the circular economy today. &nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp;
+      Paddy waste exchange is now active. Farmers can upload waste. Buyers can request materials. Admin verifies all transactions.
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <header class="hero-section">
+    <div class="hero-text">
+      <h1>Agri Waste Exchange Platform</h1>
+      <p>Transforming Agricultural Waste into Valuable Resources. Bridging the gap between farmers and sustainable waste reuse through a professional exchange platform.</p>
+      <div class="hero-btns">
+        <button class="btn-hero btn-explore" onclick="location.href='#about'">Explore Platform</button>
+        <button class="btn-hero btn-started" onclick="location.href='login.html'">Get Started</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT SECTIONS (CARDS STYLE) -->
+  <section class="about-section" id="about">
+    <div class="section-title">
+      <h2>About Our Platform</h2>
+      <div></div>
+    </div>
+    <div class="about-cards">
+      <div class="about-card">
+        <i class="fas fa-users"></i>
+        <h3>About Farmers</h3>
+        <p>Farmers can easily list their agricultural waste like paddy straw and husk. Instead of burning, turn your residue into a source of income and help the environment.</p>
+      </div>
+      <div class="about-card">
+        <i class="fas fa-hand-holding-usd"></i>
+        <h3>About Buyers</h3>
+        <p>Industrial buyers and biomass plants can find reliable sources of agricultural waste. Efficiently browse listings, request materials, and secure your supply chain.</p>
+      </div>
+      <div class="about-card">
+        <i class="fas fa-sync-alt"></i>
+        <h3>About Platform</h3>
+        <p>Our platform facilitates transparent transactions between farmers and buyers. We promote a circular economy by ensuring waste is repurposed into valuable energy or products.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXCHANGES / GALLERY SECTION -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-title">
+      <h2>Recent Exchanges</h2>
+      <div></div>
+    </div>
+    <div class="gallery-grid">
+      <!-- Item 1 -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Paddy Straw">
+        <div class="gallery-info">
+          <h4>Paddy Straw</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Punjab, India</p>
+          <span class="gallery-tag">In Exchange</span>
+        </div>
+      </div>
+      <!-- Item 2 -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1595113316349-9fa4ee24f884?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Rice Husk">
+        <div class="gallery-info">
+          <h4>Rice Husk</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Haryana, India</p>
+          <span class="gallery-tag">Completed</span>
+        </div>
+      </div>
+      <!-- Item 3 -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Wheat Stubble">
+        <div class="gallery-info">
+          <h4>Wheat Stubble</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Uttar Pradesh, India</p>
+          <span class="gallery-tag">Requested</span>
+        </div>
+      </div>
+      <!-- Item 4 -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Sugarcane Trash">
+        <div class="gallery-info">
+          <h4>Sugarcane Trash</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Maharashtra, India</p>
+          <span class="gallery-tag">Available</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <footer class="footer" id="contact">
+    <div class="section-title" style="margin-bottom: 20px;">
+      <h2 style="color: white;">Contact Us</h2>
+      <div style="background: var(--accent-color);"></div>
+    </div>
+    <p>Email: support@agriexchange.com | Phone: +91 98765 43210</p>
+    <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.7;">&copy; 2026 Agri Waste Exchange Platform. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

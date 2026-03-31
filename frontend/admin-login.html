@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login | Agri Waste Exchange</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-bg">
+
+<div class="glass-panel" style="max-width: 500px;">
+  <div style="text-align:center; margin-bottom:2rem;">
+    <h1 style="color:var(--primary-color); margin:0;">🔐 Admin Secure Login</h1>
+    <p style="color:#666; font-weight:500;">Enter your administrator credentials</p>
+  </div>
+
+  <div class="form-group">
+    <label>Full Name</label>
+    <input type="text" id="adminName" placeholder="Admin Name" required>
+  </div>
+
+  <div class="form-group">
+    <label>Email Address</label>
+    <input type="email" id="adminEmail" placeholder="admin@agriexchange.com" required>
+  </div>
+
+  <div class="form-group">
+    <label>Password</label>
+    <input type="password" id="adminPassword" placeholder="••••••••" required>
+  </div>
+
+  <div class="form-group">
+    <label>7-Digit Admin ID</label>
+    <input type="password" id="adminId" placeholder="•••••••" maxlength="7" required>
+  </div>
+
+  <button class="btn-primary" onclick="adminLogin()">Authenticate & Enter</button>
+  
+  <p id="errorMsg" style="color: #c62828; text-align: center; margin-top: 1rem; display: none; font-weight: 600;"></p>
+
+  <div style="text-align:center; margin-top:1.5rem; font-size:0.9rem;">
+    <p><a href="index.html" style="color:#7f8c8d; text-decoration:none;">&larr; Back to Home</a></p>
+  </div>
+</div>
+
+<script>
+function adminLogin() {
+  const name = document.getElementById("adminName").value;
+  const email = document.getElementById("adminEmail").value;
+  const password = document.getElementById("adminPassword").value;
+  const adminId = document.getElementById("adminId").value;
+  const errorMsg = document.getElementById("errorMsg");
+  
+  if (!name || !email || !password || !adminId) {
+    showError("Please fill in all fields.");
+    return;
+  }
+
+  // 7-digit Admin ID Check (as requested: 1234567)
+  if (adminId === "1234567") {
+    localStorage.setItem("email", email);
+    localStorage.setItem("userName", name);
+    localStorage.setItem("role", "Admin");
+    window.location.href = "admin/admin-dashboard.html";
+  } else {
+    showError("Incorrect Admin ID. Access Denied.");
+  }
+}
+
+function showError(msg) {
+  const errorMsg = document.getElementById("errorMsg");
+  errorMsg.innerText = msg;
+  errorMsg.style.display = "block";
+  setTimeout(() => { errorMsg.style.display = "none"; }, 3000);
+}
+</script>
+</body>
+</html>
